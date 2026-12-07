@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تغيرات الحالة الفيزيائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eaf6ff;--acc:#ffb347;--cy:#5ee7ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#071a33;color:var(--ink);font-family:'Cairo','Tajawal',system-ui,sans-serif}
+#st{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:calc(54px + env(safe-area-inset-bottom,0px));perspective:1400px;overflow:hidden}
+.sl{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:minmax(0,1fr);gap:18px;padding:20px 3vw}
+.sl>*{position:relative;z-index:1}
+.sl>canvas.b{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+.sl.one{grid-template-columns:1fr}
+.tx{overflow-y:auto;align-self:center;max-height:100%;padding:6px}
+h1{font-size:clamp(30px,5vw,64px);font-weight:900;line-height:1.3;margin-bottom:16px}
+h2{font-size:clamp(23px,3.2vw,42px);font-weight:900;margin-bottom:12px;line-height:1.35}
+.nm{font-size:clamp(17px,2vw,26px);line-height:1.9;margin:4px 0;color:var(--acc);font-weight:700}
+ul{list-style:none;padding:0}
+li{font-size:clamp(15px,1.6vw,22px);line-height:1.75;padding:7px 14px;margin:7px 0;border-right:4px solid var(--acc);background:rgba(255,255,255,.08);border-radius:10px 0 0 10px}
+.md{display:flex;flex-direction:column;min-height:0}
+.cv{flex:1;min-height:190px;border-radius:18px;background:rgba(0,0,0,.25);overflow:hidden;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+label{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:8px}
+input[type=range]{flex:1;accent-color:var(--acc)}
+.ro{font-weight:700;color:var(--cy);margin-top:6px;min-height:26px}
+.qb{margin-top:14px;padding:12px 14px;border:2px dashed var(--acc);border-radius:14px;background:rgba(0,0,0,.28)}
+.qb b{display:block;margin-bottom:6px;font-size:clamp(15px,1.6vw,20px)}
+.op{display:block;width:100%;text-align:right;padding:9px 12px;margin:6px 0;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;font:inherit;cursor:pointer}
+.op:hover{background:rgba(255,255,255,.18)}
+.op.ok{background:#1f9d55;border-color:#1f9d55}.op.no{background:#c0392b;border-color:#c0392b}
+.big .op{font-size:clamp(16px,1.8vw,24px);padding:14px}
+.big .og{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt{color:var(--acc);font-weight:700;margin-bottom:8px}
+#bar{position:absolute;left:0;right:0;bottom:0;height:calc(54px + env(safe-area-inset-bottom,0px));padding:0 14px env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:10px;background:rgba(3,12,28,.92);z-index:5}
+#bar button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-width:42px;height:38px;font-size:18px;cursor:pointer}
+#bar button:focus-visible,.op:focus-visible{outline:3px solid var(--cy)}
+#pg{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+#pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--acc));transition:width .5s}
+#cn{font-size:14px;min-width:56px;text-align:center}
+.zq .tx{align-self:center;width:100%;max-width:900px;margin:auto}.zq .og{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zq .op{margin:0;font-size:clamp(16px,1.9vw,22px);padding:14px}.zp{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-bottom:14px;overflow:hidden}.zp i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--acc))}.fb{margin-top:16px}.gd{font-size:22px;font-weight:700;color:#5df29a}.bd{font-size:20px;font-weight:700;color:#ff8a80}.ans{margin:8px 0;font-size:19px}.why{padding:12px 14px;border-right:4px solid var(--cy);background:rgba(94,231,255,.1);border-radius:10px 0 0 10px;line-height:1.8;font-size:18px}.fb .nx{margin-top:12px;background:var(--acc);color:#1a1200;font-weight:700;text-align:center}
+@media(max-width:820px){.zq .og{grid-template-columns:1fr}}
+@media(max-width:820px){.sl{grid-template-columns:1fr;grid-template-rows:36% minmax(0,1fr)}.sl.one{grid-template-rows:minmax(0,1fr)}.md{order:-1}.big .og{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="st"></div>
+<div id="bar"><button id="nx" title="التالي">◀</button><div id="pg"><i></i></div><span id="cn"></span><button id="pv" title="السابق">▶</button><button id="sp" title="دوران تلقائي">⟳</button><button id="fs" title="ملء الشاشة">⛶</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const BG={ice:['#0a2747','#2a76a8','snow'],heat:['#2b0b0b','#c2511b','ember'],steam:['#0f2c36','#4b8f9c','steam'],mist:['#071a33','#14507a','dot'],cloud:['#243d5a','#8fb0cf','cloud'],lab:['#1a0f3a','#3b2a86','bub']};
+// [العنوان، النقاط، المجسم، عناوين المنزلقات، القيم، الخلفية، [السؤال، الخيارات، الصحيح]]
+const C=[
+['الفكرة الرئيسة والربط مع الحياة',['الفكرة الرئيسة: تتغير حالة المادة عند إضافة الطاقة إليها أو انتزاعها منها','هل تساءلت يومًا أين تذهب المادة الصلبة الموجودة في ملطف الجو؟','تكون مادة ملطف الجو صلبة وتعطي رائحة قوية عند فتحها لأول مرة، ومع الأيام تقل المادة ولا يتبقى منها شيء تقريبًا','لماذا لم تلاحظ تكوّن كمية من السائل، كتلك التي تنشأ عن الانصهار؟'],'p',['الحرارة'],20,'mist',['ما الفكرة الرئيسة للدرس؟',['تتغير حالة المادة بإضافة الطاقة أو انتزاعها','تتغير حالة المادة بتغير كتلتها','لا تتغير حالة المادة'],0]],
+['تغيرات الحالة الفيزيائية الماصة للطاقة',['توجد معظم المواد في ثلاث حالات اعتمادًا على درجة الحرارة والضغط','ومنها الماء: يوجد في الحالات الثلاث تحت الظروف الطبيعية','عند وجود حالتين معًا مزوجتين بصورة غير متجانسة يقال إن للمادة طورين','فالثلج خليط غير متجانس من طورين: الماء السائل والثلج الصلب'],'p',['الحرارة'],10,'mist',['الثلج في الماء خليط:',['متجانس من طورين','غير متجانس من طورين','متجانس من طور واحد'],1]],
+['تحولات الحالة الستة (الشكل 6-23)',['عند إضافة الطاقة أو انتزاعها تتغير الحالة الفيزيائية إلى حالة أخرى','الثلج والماء السائل وبخار الماء حالات مألوفة لدينا، ولذا نستخدم الماء مثالًا لمناقشة تغيرات الحالة','تغير الحالة: تغير المادة من حالة إلى أخرى','الشكل 6-23: ست تحولات محتملة: انصهار وتجمد، تبخر وتكاثف، تسامٍ وترسيب'],'p',['الحرارة'],40,'mist',['كم عدد التحولات المحتملة بين حالات المادة في الشكل 6-23؟',['ثلاثة','ستة','تسعة'],1]],
+['الانصهار: مكعب ثلج في ماء',['ماذا يحدث لمكعبات الثلج في كوب من الماء؟','درجة حرارة الماء أعلى من درجة حرارة الثلج','الحرارة هي انتقال الطاقة من جسم درجة حرارته أعلى إلى جسم درجة حرارته أخفض','لا تستخدم الطاقة التي يمتصها الثلج لرفع درجة حرارته عند انصهاره'],'ice',['الطاقة المضافة'],0,'ice',['الحرارة هي انتقال الطاقة من جسم:',['درجة حرارته أخفض إلى أعلى','درجة حرارته أعلى إلى أخفض','لا تنتقل'],1]],
+['الانصهار: ماذا يحدث للجسيمات؟',['تضعف الطاقة الممتصة الروابط الهيدروجينية بين جسيمات الثلج','عندما تمتص جسيمات سطح الثلج طاقة كافية تتكسر الروابط وتتحرك مبتعدة وتدخل الحالة السائلة','تتقلص قطعة الثلج وتستمر العملية حتى تنصهر كاملة','سؤال الكتاب: إذا تركت مكعبات الثلج على طاولة فمن أين تأتي الطاقة اللازمة لتنصهر؟'],'wat',['الطاقة المضافة'],0,'ice',['ماذا تفعل الطاقة الممتصة بالروابط الهيدروجينية؟',['تقويها','تكسرها','لا تؤثر'],1]],
+['كمية الطاقة اللازمة للانصهار',['تعتمد على قوة التجاذب بين جسيمات المادة','الروابط الهيدروجينية بين جسيمات الماء قوية، فطاقة صهر الثلج عالية نسبيًا','لكنها أقل كثيرًا من الطاقة اللازمة لصهر كلوريد الصوديوم (ملح الطعام)','لأن قوة التجاذب بين الأيونات أكبر كثيرًا من الروابط الهيدروجينية في الثلج'],'p',['الحرارة'],20,'heat',['انصهار NaCl يحتاج طاقة أكبر من الثلج لأن التجاذب بين:',['أيوناته أكبر','جزيئاته أقل','ذراته معدوم'],0]],
+['درجة الانصهار',['درجة الانصهار من الخصائص الفيزيائية المميزة للكثير من المواد الصلبة','درجة انصهار المادة البلورية: الحرارة التي تتكسر عندها القوى التي تربط جسيمات الشبكة البلورية فتتحول إلى سائل','يصعب تحديدها بدقة للمواد غير المتبلورة، لأن الانصهار لا يتم عند درجة ثابتة بسبب عشوائية تركيبها','فعند بدء انصهارها تستمر درجة الحرارة بالارتفاع'],'p',['الحرارة'],25,'heat',['يصعب تحديد درجة انصهار المواد غير المتبلورة بدقة بسبب:',['عشوائية تركيبها','قوة روابطها الشديدة','كتلتها'],0]],
+['التبخر والطاقة الحركية (الشكل 6-24)',['عند انصهار مكعب الثلج تبقى حرارة الماء والثلج ثابتة','وعندما يتحول الثلج كله إلى ماء يكتسب النظام طاقة فتزداد الطاقة الحركية للجسيمات وترتفع حرارته','طاقة بعض جسيمات الماء أعلى من غيرها','الشكل 6-24: توزيع الطاقة الحركية عند 25°C؛ المنطقة المظللة جسيمات طاقتها تكفي للتغلب على التجاذب بين جسيمات السائل'],'p',['الحرارة'],50,'steam',['المنطقة المظللة في الشكل 6-24 تمثل جسيمات:',['طاقتها كافية للتغلب على التجاذب','طاقتها قليلة جدًا','ثابتة لا تتحرك'],0]],
+['البخار والتعرق',['عندما تترك الجسيمات السائل تدخل الحالة الغازية','تسمى الحالة الغازية للمواد السائلة عند حرارة الغرفة: البخار','الكيمياء في واقع الحياة: التعرق (التبخر السطحي) من طرائق تحكم الجسم في حرارته','يفرز الجلد العرق فتمتص جسيمات الماء الحرارة من سطح الجلد وتتبخر، فتُمتص الحرارة من أجزاء الجسم جميعها عن طريق الدم'],'p',['الحرارة'],55,'steam',['يساعد التعرق على تبريد الجسم لأن العرق:',['يمتص الحرارة عند تبخره','يطلق حرارة','يجمد'],0]],
+['التبخر والتبخر السطحي',['التبخر: العملية التي يتحول بها السائل إلى غاز أو بخار','جسيمات سطح السائل ترتبط بعدد أقل من الروابط مقارنة بالجسيمات داخله، فتحاول الإفلات','التبخر عند سطح السائل فقط يسمى التبخر السطحي','يحدث حتى في الحرارة المنخفضة لأن بعض الجزيئات طاقتها كافية، ومع ارتفاع الحرارة يزداد عددها'],'p',['الحرارة'],55,'steam',['التبخر عند سطح السائل فقط يسمى:',['التبخر السطحي','الغليان','التسامي'],0]],
+['الوعاء المفتوح والمغلق وضغط البخار (الشكل 6-25)',['الوعاء المفتوح: تتبخر كافة جزيئات الماء من السطح ويختفي في النهاية، ويعتمد الزمن على كمية الماء والطاقة المتوافرة','الوعاء المغلق: يتكاثف البخار ويتجمع فوق سطح السائل','البخار المتجمع يولد ضغطًا على السطح يعرف بضغط البخار'],'p',['الحرارة'],45,'steam',['ضغط البخار يتولد عن:',['بخار الماء المتجمع فوق السطح في وعاء مغلق','الهواء فقط','الماء الصلب'],0]],
+['درجة الغليان (الشكل 6-26)',['درجة الحرارة التي يتساوى عندها ضغط بخار السائل مع الضغط الخارجي (الجوي) تسمى درجة الغليان','عند درجة الغليان تملك جسيمات السائل جميعها طاقة كافية للتبخر','تتكون فقاعات بخار تحت سطح السائل ثم ترتفع إلى السطح','يصل الماء إلى غليانه عندما يصبح ضغط بخاره مساويًا للضغط الجوي، ودرجة غليانه عند سطح البحر 100°C'],'boil',['الحرارة'],10,'steam',['ما الذي يتساوى عند درجة الغليان؟',['ضغط البخار مع الضغط الخارجي','الكتلة مع الحجم','الحرارة مع الضغط'],0]],
+['التسامي',['تحول المادة مباشرة من الصلب إلى الغاز دون المرور بالحالة السائلة','مثال: يتسامى اليود الصلب والجليد الجاف (CO₂ الصلب) عند حرارة الغرفة','يستخدم الجليد الجاف للحفاظ على برودة المواد أثناء الشحن، وبخاصة التي تتلف من انصهار الثلج (الشكل 6-27)','وتتسامى كرات العث (النفثالين أو بيتا ثنائي كلورو البنزين) ومعطرات الجو الصلبة'],'cs',['الطاقة المضافة'],0,'ice',['يستخدم الجليد الجاف في:',['الحفاظ على برودة المواد أثناء الشحن','تسخين الماء','صنع الزجاج'],0]],
+['التغيرات الطاردة للطاقة: التجمد',['عند وضع كأس ماء في المجمد يفقد الماء الحرارة فتفقد جسيماته طاقتها الحركية وتقل سرعتها','وعندما تفقد طاقة كافية تثبت جسيمات الماء في مواقعها بالروابط الهيدروجينية فيتجمد','التجمد عكس الانصهار','درجة التجمد: الحرارة التي يتحول عندها السائل إلى صلب بلوري'],'p',['الحرارة'],85,'ice',['درجة التجمد هي حرارة تحول:',['السائل إلى صلب بلوري','الصلب إلى غاز','الغاز إلى سائل'],0]],
+['التكاثف',['عندما تفقد جسيمات بخار الماء طاقتها تقل سرعتها وتزداد قدرتها على تكوين روابط هيدروجينية','ينتج عن تكون الروابط طاقة حرارية، فيتحول البخار إلى سائل','تحول البخار إلى سائل يسمى التكاثف، وهو عكس التبخر','عندما يلامس بخار الماء كأس ماء ثلج تنتقل طاقته إلى الكأس فيتكاثف على سطحه الخارجي','وفي الليل يتكاثف بخار الهواء فيتكون الندى على زجاج السيارة وأوراق النباتات'],'p',['الحرارة'],80,'cloud',['عند تكاثف البخار على كأس ماء ثلج تنتقل الطاقة من:',['البخار إلى الكأس','الكأس إلى البخار','لا تنتقل'],0]],
+['الربط مع علم الأرض: السحب والضباب',['السحب والضباب والأمطار جميعها تنتج عن التكاثف','تتكون عندما يمر الهواء المشبع ببخار الماء فوق أرض باردة أو مسطح مائي','تحتاج إلى نوى التكاثف: جسيمات صلبة دقيقة معلقة في الهواء (غبار، سناج، رذاذ، مثل أكاسيد الكبريت والنيتروجين)','قد يستقر الهواء الدافئ فوق البارد (الانقلاب الحراري) فينتج الضباب (الشكل 6-28)'],'cg',['الطاقة المنزوعة'],60,'cloud',['نوى التكاثف هي:',['جسيمات صلبة دقيقة في الهواء','قطرات مطر','غاز الأكسجين'],0]],
+['الترسيب',['عندما يلامس بخار الماء نافذة باردة في الشتاء تتكون قطرات صلبة تسمى الصقيع','الترسيب: تحول المادة من الغاز إلى الصلب دون المرور بالحالة السائلة، وهو عكس التسامي','تتكون رقائق الثلج عندما يتحول الماء في طبقات الجو العليا إلى بلورات ثلج صلب','وتنبعث الطاقة خلال تكونها'],'cg',['الطاقة المنزوعة'],10,'ice',['الصقيع على النافذة ينتج عن:',['الترسيب','الانصهار','الغليان'],0]],
+['مخطط الحالة الفيزيائية (الطور)',['يتحكم متغيران معًا في حالة المادة: الضغط ودرجة الحرارة','لهما تأثيران عكسيان: زيادة الحرارة ترفع معدل التبخر، وزيادة الضغط ترفع معدل تكاثف البخار','مخطط الطور: رسم بياني للضغط مقابل الحرارة يوضح حالة المادة تحت ظروف مختلفة','الشكل 6-29: مخطط الماء، يستخدم لتخمين حالته عند أي حرارة وضغط. حرّك النقطة بالمنزلقين'],'pw',['الحرارة','الضغط'],[28,18],'lab',['يوضح مخطط الطور حالة المادة عند:',['الحرارة والضغط','الكتلة والحجم','اللون والرائحة'],0]],
+['مناطق ومنحنيات المخطط',['ثلاث مناطق فيزيائية: صلب وسائل وغاز','وثلاثة منحنيات تفصل المناطق بعضها عن بعض','عند أي نقطة على المنحنى توجد حالتان معًا','المنحنى الأصفر القصير: بخار وثلج معًا','المنحنى الأزرق الطويل: سائل وبخار معًا','المنحنى الأحمر: ثلج وسائل معًا'],'pw',['الحرارة','الضغط'],[28,25],'lab',['المنحنى الأحمر يمثل وجود:',['ثلج وسائل معًا','سائل وبخار','ثلج وبخار'],0]],
+['النقطة الثلاثية والنقطة الحرجة',['النقطة A (تقاطع المنحنيات الثلاثة): النقطة الثلاثية، يوجد عندها الماء في حالاته الثلاث معًا','يمكن للتغيرات الست كلها أن تحدث عندها: تجمد وانصهار وتبخر وتكاثف وتسامٍ وترسيب','النقطة B: النقطة الحرجة، لا يمكن للماء بعدها أن يكون سائلًا (373.99°C و217.75 atm في الرسم)','عند الحرارة الحرجة لا تحول زيادة الضغط بخار الماء إلى سائل'],'pw',['الحرارة','الضغط'],[4.8,3],'lab',['عند النقطة الثلاثية يوجد الماء:',['في حالة واحدة','في حالتين','في الحالات الثلاث'],2]],
+['اختبار الرسم البياني (الشكل 6-29)',['حدد حالة الماء عند 100.00°C وضغط 2.00 atm','حرّك المنزلقين إلى القيمتين وانظر الحالة المعروضة','النقطة تقع فوق منحنى السائل والبخار، فالماء سائل'],'pw',['الحرارة','الضغط'],[28.6,20.6],'lab',['حالة الماء عند 100°C و2 atm:',['غاز','سائل','صلب'],1]],
+['مخطط ثاني أكسيد الكربون (الشكل 6-30)',['يختلف مخطط الطور من مادة لأخرى لاختلاف درجات تجمدها وغليانها','لكن كل مخطط يعطي المعلومات نفسها عن الحالة الفيزيائية والنقطة الثلاثية','عند 1.0 atm يتغير CO₂ من الصلب إلى الغاز مباشرة','ولا يتحول إلى سائل بزيادة الحرارة بل يبقى غازًا، لذلك يتسامى في الظروف العادية'],'pc',['الحرارة','الضغط'],[10,22],'lab',['عند 1 atm يتحول CO₂ الصلب بالتسخين إلى:',['سائل','غاز مباشرة','لا يتغير'],1]],
+['مخطط طور الكربون',['يظهر في منطقة الحالة الصلبة متآصلان للكربون: الجرافيت والألماس','الجرافيت: الحالة المستقرة عند الحرارة والضغط العاديين (النقطة الحمراء)','الألماس: الأكثر استقرارًا عند الحرارة والضغط العاليين','والألماس الموجود عند حرارة الغرفة وضغطها تكوّن أصلًا عند حرارة وضغط عاليين'],'dm',['الحرارة والضغط'],10,'lab',['أكثر متآصلات الكربون استقرارًا عند الضغط العالي:',['الجرافيت','الألماس','الفحم'],1]]
+];
+const QZ=[
+['كم عدد حالات المادة الأساسية؟',['2','3','4','5'],1],
+['تحول المادة من صلب إلى سائل يسمى:',['تبخر','انصهار','تكاثف','تسامٍ'],1],
+['تحول السائل إلى غاز يسمى:',['تجمد','تكاثف','تبخر','ترسيب'],2],
+['تحول الصلب إلى غاز مباشرة يسمى:',['تسامٍ','تجمد','انصهار','غليان'],0],
+['تحول الغاز إلى صلب مباشرة يسمى:',['تكاثف','ترسيب','تبخر','انصهار'],1],
+['أي التغيرات الآتية يطلق طاقة؟',['الانصهار','التبخر','التسامي','التجمد'],3],
+['أي التغيرات الآتية يمتص طاقة؟',['التكاثف','التجمد','الانصهار','الترسيب'],2],
+['درجة غليان الماء عند 1 atm:',['0°C','50°C','100°C','373.99°C'],2],
+['أثناء انصهار الثلج درجة حرارته:',['ترتفع','تنخفض','تبقى ثابتة','تتذبذب'],2],
+['يتساوى ضغط البخار مع الضغط الخارجي عند:',['الانصهار','درجة الغليان','التجمد','النقطة الثلاثية'],1],
+['التبخر السطحي يحدث:',['في كل السائل','عند السطح فقط','عند القاع','داخل الفقاعات'],1],
+['أي مما يلي مثال على التسامي؟',['الثلج الجاف','الندى','المطر','انصهار الشمع'],0],
+['الندى على النباتات ينتج عن:',['التبخر','التكاثف','التسامي','الانصهار'],1],
+['النقطة التي يوجد عندها الماء في حالاته الثلاث:',['الحرجة','الثلاثية','الغليان','التجمد'],1],
+['النقطة B في مخطط الماء هي النقطة:',['الثلاثية','الحرجة','الغليان','الانصهار'],1],
+['عند النقطة الحرجة لا يتحول بخار الماء إلى:',['صلب','سائل','غاز','لا شيء'],1],
+['مخطط الطور يربط بين:',['الحرارة والضغط','الكتلة والحجم','الزمن والسرعة','الطاقة والكتلة'],0],
+['عند 1 atm، CO₂ الصلب عند التسخين:',['ينصهر','يتسامى','يتجمد','يغلي'],1],
+['حالة الماء عند 100°C و2 atm:',['صلب','سائل','غاز','بلازما'],1],
+['انصهار NaCl يحتاج طاقة أكبر لأن القوى بين أيوناته:',['أضعف','أقوى','معدومة','متساوية'],1]
+];
+const EX=["للمادة ثلاث حالات أساسية هي: الصلبة والسائلة والغازية.", "الانصهار هو تحول المادة من الصلب إلى السائل، وفيه تمتص المادة طاقة تكسر الروابط بين جسيماتها.", "التبخر هو العملية التي يتحول بها السائل إلى غاز أو بخار.", "التسامي هو تحول المادة من الصلب إلى الغاز مباشرة دون المرور بالحالة السائلة، مثل الجليد الجاف.", "الترسيب هو تحول الغاز إلى صلب مباشرة، وهو عكس التسامي، مثل تكوّن الصقيع على النوافذ.", "التجمد يطلق طاقة لأن الماء يفقد الطاقة فتثبت جسيماته في مواقعها، أما الانصهار والتبخر والتسامي فتمتص طاقة.", "الانصهار يمتص طاقة تكسر الروابط الهيدروجينية بين الجسيمات، أما التكاثف والتجمد والترسيب فتطلق طاقة.", "عند 100°C يصبح ضغط بخار الماء مساويًا للضغط الجوي (1 atm) فيغلي.", "الطاقة التي يمتصها الثلج لا ترفع حرارته بل تضعف الروابط الهيدروجينية، فتبقى حرارته ثابتة حتى ينصهر كله.", "درجة الغليان هي درجة الحرارة التي يتساوى عندها ضغط بخار السائل مع الضغط الخارجي.", "جسيمات السطح مرتبطة بعدد روابط أقل من جسيمات الداخل فتفلت بسهولة، وهذا هو التبخر السطحي.", "الجليد الجاف (CO₂ الصلب) يتسامى عند حرارة الغرفة، أما الندى والمطر فتكاثف، والشمع المنصهر سائل.", "عندما يلامس بخار الماء في الهواء سطحًا باردًا يفقد طاقته فيتكاثف على شكل قطرات ندى.", "النقطة الثلاثية هي التي تتقاطع عندها المنحنيات الثلاثة، ويوجد عندها الماء في حالاته الثلاث معًا.", "النقطة B في مخطط الماء هي النقطة الحرجة، وهي نهاية منحنى السائل والبخار.", "عند الحرارة الحرجة لا تستطيع زيادة الضغط تحويل بخار الماء إلى سائل.", "مخطط الطور رسم بياني يمثل الضغط مقابل درجة الحرارة ويبين حالة المادة.", "عند 1 atm يقع CO₂ تحت نقطته الثلاثية، فيتغير من الصلب إلى الغاز مباشرة ولا يصبح سائلًا.", "عند 2 atm تكون درجة غليان الماء أعلى من 100°C، فالنقطة تقع فوق منحنى السائل والبخار، أي أن الماء سائل.", "التجاذب بين أيونات NaCl أكبر كثيرًا من الروابط الهيدروجينية في الثلج، فيحتاج انصهاره طاقة أكبر."];
+let qn=0;
+const S=[{k:'t',m:'p',sl:['الحرارة'],v:[15],bg:'mist'},
+{k:'o',m:'p',sl:['الحرارة'],v:[30],bg:'mist',q:['كم عدد تحولات الحالة الفيزيائية الستة المحتملة؟',['أربعة','ستة','ثمانية'],1]}];
+C.forEach(c=>S.push({k:'c',t:c[0],b:c[1],m:c[2],sl:c[3],v:[].concat(c[4]),bg:c[5],q:c[6]}));
+S.push({k:'s',m:'p',sl:['الحرارة'],v:[50],bg:'mist'});
+S.push({k:'z',one:1,bg:'lab'});
+S.push({k:'e',m:'p',sl:['الحرارة'],v:[40],bg:'mist'});
+let score=0;
+const $=s=>document.querySelector(s);
+const opts=(o)=>'<div class="og">'+o.map((t,i)=>`<button class="op" data-i="${i}">${t}</button>`).join('')+'</div>';
+function build(i){let done=0;
+ const s=S[i],e=document.createElement('section');e.className='sl'+(s.one?(s.k==='z'?' one zq':' one big'):'');
+ const md='<div class="md"><div class="cv"></div><div class="ctl"></div><div class="ro"></div></div>';
+ const qb=s.q&&s.k!=='z'?`<div class="qb" data-a="${s.q[2]}"><b>❓ سؤال: ${s.q[0]}</b>${opts(s.q[1])}</div>`:'';
+ let h='';
+ if(s.k==='t')h=`<div class="tx"><h1>تغيرات الحالة الفيزيائية</h1><div class="nm">إعداد الطلاب: محمد شعبان وجاد هاني</div><div class="nm">تحت إشراف المعلم: الأستاذ حسين القطان</div><div class="nm">الصف 2/2</div></div>`+md;
+ else if(s.k==='o')h=`<div class="tx"><h2>أهداف الدرس</h2><ul><li>تفسر كيف يؤدي إضافة الطاقة أو انتزاعها إلى تغير الحالة الفيزيائية للمادة</li><li>تفسر مخطط الحالة الفيزيائية (الطور) للمادة</li><li>المفردات: تغير الحالة، درجة الانصهار، التبخر، التبخر السطحي، ضغط البخار، درجة الغليان، درجة التجمد، التكاثف، الترسيب، مخطط الطور، النقطة الثلاثية، النقطة الحرجة</li></ul>${qb}</div>`+md;
+ else if(s.k==='c')h=`<div class="tx"><h2>${s.t}</h2><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${qb}</div>`+md;
+ else if(s.k==='s')h=`<div class="tx"><h2>ملخص الدرس</h2><ul><li>تغير الحالة: تغير المادة من حالة إلى أخرى بإضافة الطاقة أو انتزاعها</li><li>تمتص طاقة: الانصهار والتبخر والتسامي</li><li>تطلق طاقة: التجمد والتكاثف والترسيب</li><li>درجة الغليان: يتساوى عندها ضغط بخار السائل مع الضغط الخارجي</li><li>مخطط الطور: ضغط مقابل حرارة، فيه النقطة الثلاثية والنقطة الحرجة</li><li>CO₂ عند 1 atm يتسامى ولا يصبح سائلًا</li><li>الجرافيت مستقر عند الظروف العادية والألماس عند الحرارة والضغط العاليين</li></ul></div>`+md;
+ else if(s.k==='z'){h='<div class="tx"></div>';qn=0;score=0}
+ else h=`<div class="tx"><h1>شكرًا لكم 🌟</h1><div class="nm">نتيجتك في الاختبار: ${score} من 20</div><div class="nm">أحسنتم! مع تمنياتنا لكم بالتوفيق</div></div>`+md;
+ e.innerHTML=h;if(s.k==='z')zRender(e);
+ e.style.background=`linear-gradient(160deg,${BG[s.bg][0]},${BG[s.bg][1]})`;
+ e.querySelectorAll('[data-a]').forEach(box=>{
+  box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
+   const a=+box.dataset.a,ch=+b.dataset.i;
+   box.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('ok')});
+   if(ch!==a)b.classList.add('no');
+   else if(s.k==='z')score++;
+   if(s.k==='z'){done++;e.querySelector('#sc').textContent='النتيجة: '+score+' / 20 — أجبت عن '+done+' من 20'}
+  });
+ });
+ return e;
+}
+
+function zRender(e){
+ const box=e.querySelector('.tx');
+ if(qn>=QZ.length){
+  box.innerHTML=`<h2>انتهى الاختبار 🎉</h2><div class="nm">نتيجتك: ${score} من ${QZ.length}</div><div class="nm">${score>=18?'ممتاز! 🌟':score>=14?'جيد جدًا 👏':score>=10?'جيد، راجع الأسئلة التي أخطأت فيها':'راجع الدرس وأعد المحاولة'}</div><button class="op" id="rs">إعادة الاختبار</button>`;
+  box.querySelector('#rs').onclick=()=>{score=0;qn=0;zRender(e)};return}
+ const q=QZ[qn];
+ box.innerHTML=`<div class="cnt">سؤال ${qn+1} من ${QZ.length} — النتيجة: ${score}</div><div class="zp"><i style="width:${qn/QZ.length*100}%"></i></div><h2>${q[0]}</h2>${opts(q[1])}<div class="fb"></div>`;
+ const fb=box.querySelector('.fb'),ops=box.querySelectorAll('.op');
+ const next=()=>{qn++;box.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-40px)'}],{duration:300,fill:'forwards'}).onfinish=()=>{zRender(e);box.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:350})}};
+ ops.forEach(b=>b.onclick=()=>{
+  const a=q[2],ch=+b.dataset.i;
+  ops.forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('ok')});
+  if(ch===a){score++;fb.innerHTML='<div class="gd">✅ إجابة صحيحة!</div>';setTimeout(next,1000)}
+  else{b.classList.add('no');fb.innerHTML=`<div class="bd">❌ إجابتك غير صحيحة</div><div class="ans">الإجابة الصحيحة: <b>${q[1][a]}</b></div><div class="why">لماذا؟ ${EX[qn]}</div><button class="op nx">${qn+1>=QZ.length?'عرض النتيجة':'السؤال التالي ◀'}</button>`;fb.querySelector('.nx').onclick=next}
+ });
+}
+// خلفية متحركة
+const bgc=document.createElement('canvas');bgc.className='b';const bx=bgc.getContext('2d');
+let bm='dot',BP=[];
+function bgSet(m,e){bm=m;e.prepend(bgc);bgc.width=e.clientWidth;bgc.height=e.clientHeight;BP=Array.from({length:m==='cloud'||m==='steam'?22:80},()=>({x:Math.random()*bgc.width,y:Math.random()*bgc.height,r:Math.random(),s:.4+Math.random(),a:Math.random()*6}))}
+function bgStep(dt,t){
+ const W=bgc.width,H=bgc.height;bx.clearRect(0,0,W,H);
+ for(const p of BP){
+  bx.beginPath();
+  if(bm==='snow'){p.y+=p.s*40*dt;p.x+=Math.sin(t+p.a)*20*dt;bx.fillStyle='rgba(255,255,255,.8)';bx.arc(p.x,p.y,1+p.r*3,0,7);bx.fill();}
+  else if(bm==='ember'){p.y-=p.s*60*dt;p.x+=Math.sin(t*2+p.a)*25*dt;bx.fillStyle=`rgba(255,${130+p.r*90|0},50,${.3+.5*p.y/H})`;bx.arc(p.x,p.y,1+p.r*3,0,7);bx.fill();}
+  else if(bm==='steam'){p.y-=p.s*25*dt;p.x+=Math.sin(t+p.a)*15*dt;bx.fillStyle='rgba(255,255,255,.05)';bx.arc(p.x,p.y,25+p.r*50,0,7);bx.fill();}
+  else if(bm==='cloud'){p.x+=p.s*14*dt;bx.fillStyle='rgba(255,255,255,.07)';bx.arc(p.x,p.y,50+p.r*70,0,7);bx.fill();}
+  else if(bm==='bub'){p.y-=p.s*50*dt;p.x+=Math.sin(t+p.a)*10*dt;bx.strokeStyle='rgba(94,231,255,.5)';bx.lineWidth=1.5;bx.arc(p.x,p.y,3+p.r*9,0,7);bx.stroke();}
+  else{p.x+=Math.sin(t*.5+p.a)*12*dt;p.y+=Math.cos(t*.4+p.a)*12*dt;bx.fillStyle='rgba(120,200,255,.4)';bx.arc(p.x,p.y,1+p.r*2,0,7);bx.fill();}
+  if(p.y>H+80)p.y=-80;if(p.y<-80)p.y=H+80;if(p.x>W+100)p.x=-100;if(p.x<-100)p.x=W+100;
+ }
+}
+// ثلاثي الأبعاد
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100),G=new THREE.Group();
+cam.position.z=7;scene.add(G,new THREE.AmbientLight(0xffffff,.7));
+const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,5,6);scene.add(dl);
+const M=(c,o)=>new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:60},o||{}));
+const rnd=()=>Math.random()-.5;
+const C1=new THREE.Color(0x4aa8ff),C2=new THREE.Color(0xff6a3d);
+const MK={
+p(){const geo=new THREE.SphereGeometry(.22,14,14),ms=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++){const m=new THREE.Mesh(geo,M(0x4aa8ff));const h=new THREE.Vector3((i-1.5)*.7,(j-1.5)*.7,(k-1.5)*.7);m.position.copy(h);m.userData={h,v:new THREE.Vector3(rnd(),rnd(),rnd())};G.add(m);ms.push(m)}
+ G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4,4,4)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35})));
+ return{upd(v,dt){const T=v[0],k=T<30?9:T<60?1.4:0,sp=.3+T/18,j=T<60?2+T/8:0;
+  for(const m of ms){const u=m.userData;u.v.addScaledVector(m.position.clone().sub(u.h),-k*dt);u.v.x+=rnd()*j*dt*6;u.v.y+=rnd()*j*dt*6;u.v.z+=rnd()*j*dt*6;
+   if(T<60)u.v.multiplyScalar(Math.max(0,1-3*dt));else{if(u.v.lengthSq()<1e-4)u.v.set(rnd(),rnd(),rnd());u.v.setLength(sp)}
+   m.position.addScaledVector(u.v,dt);
+   ['x','y','z'].forEach(a=>{if(Math.abs(m.position[a])>1.85){m.position[a]=Math.sign(m.position[a])*1.85;u.v[a]*=-1}});
+   m.material.color.lerpColors(C1,C2,T/100)}
+  return 'الحالة: '+(T<30?'صلب 🧊':T<60?'سائل 💧':'غاز ☁️')}}},
+ice(){const c=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),M(0xbfe9ff,{transparent:true,opacity:.8,shininess:120})),w=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.15,48),M(0x2f8fe0,{transparent:true,opacity:.8}));G.add(c,w);G.rotation.x=.3;
+ return{upd(v){const s=1-v[0]/100*.95;c.scale.setScalar(s);c.position.y=-1+s;w.position.y=-1.08;w.scale.set(1+v[0]/100*1.3,1,1+v[0]/100*1.3);return v[0]<5?'مكعب ثلج صلب':v[0]<95?'ينصهر… الحرارة ثابتة 0°C':'تحول كله إلى ماء'}}},
+wat(){const mols=[],ps=[[-1.3,.9,0],[1.3,.9,0],[-1.3,-.9,0],[1.3,-.9,0]],lines=[];
+ ps.forEach((p,n)=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(.4,20,20),M(0xe74c3c)));[-1,1].forEach(s=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.24,16,16),M(0xffffff));h.position.set(s*.55,-.4,0);g.add(h)});g.position.set(...p);g.userData.p=p;G.add(g);mols.push(g)});
+ [[0,1],[0,2],[1,3],[2,3]].forEach(([a,b])=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0x5ee7ff,transparent:true}));G.add(l);lines.push([l,a,b])});
+ return{upd(v,dt,t){const e=v[0]/100;mols.forEach((m,i)=>{const p=m.userData.p;m.position.set(p[0]+Math.sin(t*3+i)*e*.5,p[1]+Math.cos(t*4+i)*e*.5,Math.sin(t*2+i)*e*.4);m.rotation.z=Math.sin(t*2+i)*e});
+  lines.forEach(([l,a,b])=>{const pa=l.geometry.attributes.position;pa.setXYZ(0,...mols[a].position.toArray());pa.setXYZ(1,...mols[b].position.toArray());pa.needsUpdate=true;l.material.opacity=Math.max(0,1-e*1.2)});
+  return e<.7?'الروابط الهيدروجينية (الخطوط الزرقاء) قوية':'الطاقة أضعفت الروابط فتحركت الجزيئات'}}},
+boil(){const gl=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,3,32,1,true),M(0xffffff,{transparent:true,opacity:.2,side:2})),w=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,2,32),M(0x2f8fe0,{transparent:true,opacity:.6})),f=new THREE.Mesh(new THREE.ConeGeometry(.5,1,16),M(0xff9f1c));
+ w.position.y=-.5;f.position.y=-2.4;G.add(gl,w,f);G.rotation.x=.2;
+ const bs=Array.from({length:30},()=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.1,10,10),M(0xffffff,{transparent:true,opacity:.7}));b.userData={y:rnd()*2-1,s:.5+Math.random()};b.position.set(rnd()*2,0,rnd()*2);G.add(b);return b});
+ return{upd(v,dt){const T=v[0],t=Math.round(20+T*.8);f.scale.setScalar(.3+T/100);w.material.color.lerpColors(C1,C2,Math.max(0,T-70)/60);
+  bs.forEach((b,i)=>{const u=b.userData;b.visible=T>70&&i<(T-70)*1.1;u.y+=dt*u.s*T/40;if(u.y>.5){u.y=-1.5;b.position.x=rnd()*2;b.position.z=rnd()*2}b.position.y=u.y});
+  return 'درجة الماء ≈ '+t+'°C '+(t>=100?'— يغلي! فقاعات البخار':'')}}},
+cr(dir){const c=new THREE.Mesh(new THREE.OctahedronGeometry(1.2),M(0xaee6ff,{flatShading:true,transparent:true,opacity:.9})),ds=[];G.add(c);
+ for(let i=0;i<30;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.08,8,8),M(0xffffff,{transparent:true,opacity:.7}));G.add(d);ds.push(d)}
+ return{upd(v,dt,t){const e=v[0]/100,s=dir==='s'?1-e*.8:dir==='d'?.5+e*.7:.3+e*.9,n=dir==='d'?0:Math.round(dir==='s'?e*30:(1-e)*30);if(dir==='d')c.material.color.lerpColors(new THREE.Color(0x555566),new THREE.Color(0xd8f6ff),e);c.scale.setScalar(s);c.rotation.y+=dt;
+  ds.forEach((d,i)=>{d.visible=i<n;const a=t*.8+i,r=1.6+(i%5)*.3,y=((t*.5+i*.37)%3)-1.5;d.position.set(Math.cos(a)*r,y,Math.sin(a)*r)});
+  if(dir==='d')return e<.5?'حرارة وضغط عاديان: الجرافيت (مستقر)':'حرارة وضغط عاليان: الألماس (مستقر)';return dir==='s'?(e<.05?'بلورة صلبة':'تتسامى إلى غاز مباشرة'):(e>.9?'بلورة كبيرة من الصقيع':'الغاز يترسب على البلورة مباشرة')}}}
+};
+MK.cs=()=>MK.cr('s');MK.dm=()=>MK.cr('d');MK.cg=()=>MK.cr('g');
+const PD={w:{a:-20,b:400,M:230,Tt:.01,Pt:.006,Tc:374,Pc:218,s:-.0075,k:.09,g:.545},c:{a:-100,b:60,M:90,Tt:-56.6,Pt:5.1,Tc:31,Pc:73.8,s:.01,k:.0745,g:1}};
+const SC=[0x7fd4ff,0x2f7dd1,0xffb86b,0xb07cff],SN=['صلب','سائل','غاز','مائع فوق حرج'];
+function stt(P,t,p){if(t>=P.Tc&&p>=P.Pc)return 3;const f=(t-P.Tt)/(P.Tc-P.Tt),pb=P.Pt*Math.pow(P.Pc/P.Pt,Math.pow(Math.max(f,0),P.g));
+ if(p>=P.Pt){if(t<P.Tt+P.s*(p-P.Pt))return 0;return p>pb?1:2}
+ if(t<P.Tt)return p>P.Pt*Math.exp(P.k*(t-P.Tt))?0:2;return 2}
+function pd(id){const P=PD[id],W=200,H=150,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H);
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const col=new THREE.Color(SC[stt(P,P.a+(P.b-P.a)*i/W,P.M*Math.pow(1-y/H,3))]),o=(y*W+i)*4;d.data.set([col.r*255,col.g*255,col.b*255,255],o)}
+ x.putImageData(d,0,0);x.fillStyle='#fff';x.font='bold 13px Cairo,sans-serif';x.fillText('الحرارة ←',W-70,H-5);x.fillText('↑ الضغط',4,14);
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(4,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})),mk=new THREE.Mesh(new THREE.SphereGeometry(.1,16,16),M(0xffffff,{emissive:0xffffff}));
+ G.add(pl,mk);G.rotation.set(-.35,.25,0);
+ return{upd(v){const t=P.a+(P.b-P.a)*v[0]/100,p=P.M*Math.pow(v[1]/100,3);mk.position.set(-2+4*v[0]/100,-1.5+3*v[1]/100,.1);
+  return `${t.toFixed(1)}°C ، ${p.toFixed(p<1?3:1)} atm ← ${SN[stt(P,t,p)]}`}}}
+MK.pw=()=>pd('w');MK.pc=()=>pd('c');
+let cur=null,vals=[],auto=true,drag=false,roEl=null,cvEl=null;
+function setModel(e,s){
+ G.children.slice().forEach(o=>G.remove(o));G.rotation.set(0,0,0);cam.position.z=7;
+ cvEl=e.querySelector('.cv');if(!cvEl||!s.m){cur=null;return}
+ cvEl.appendChild(R.domElement);roEl=e.querySelector('.ro');vals=s.v.slice();
+ const ctl=e.querySelector('.ctl');
+ s.sl.forEach((l,i)=>{const lb=document.createElement('label');lb.innerHTML=`${l}<input type="range" min="0" max="100" step="0.1" value="${vals[i]}">`;lb.firstElementChild.oninput=ev=>vals[i]=+ev.target.value;ctl.appendChild(lb)});
+ cur=MK[s.m]();auto=!/^p[wc]$/.test(s.m);
+}
+let px=0,py=0;
+R.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;G.rotation.y+=(e.clientX-px)*.01;G.rotation.x+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY});
+R.domElement.addEventListener('pointerup',()=>drag=false);
+R.domElement.addEventListener('wheel',e=>{e.preventDefault();cam.position.z=Math.min(12,Math.max(3,cam.position.z+e.deltaY*.005))},{passive:false});
+let last=0;
+function loop(ms){requestAnimationFrame(loop);const dt=Math.min((ms-last)/1000,.05),t=ms/1000;last=ms;bgStep(dt,t);
+ if(cur&&cvEl){const w=cvEl.clientWidth,h=cvEl.clientHeight;if(R.domElement.width!==Math.floor(w*R.getPixelRatio())||R.domElement.height!==Math.floor(h*R.getPixelRatio())){R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  if(auto&&!drag)G.rotation.y+=dt*.3;const r=cur.upd(vals,dt,t);if(roEl)roEl.textContent=r||'';R.render(scene,cam)}}
+// الانتقالات
+const TR=[
+[{opacity:0,transform:'rotateY(80deg) scale(.7)'},{opacity:1,transform:'none'}],
+[{opacity:0,transform:'translateX(-100%)'},{opacity:1,transform:'none'}],
+[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(150% at 50% 50%)'}],
+[{opacity:0,filter:'blur(30px)',transform:'scale(1.35)'},{opacity:1,filter:'blur(0)',transform:'none'}],
+[{opacity:0,transform:'rotate(-14deg) scale(.5)'},{opacity:1,transform:'none'}],
+[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],
+[{opacity:0,transform:'translateY(100%) rotateX(40deg)'},{opacity:1,transform:'none'}]];
+let idx=-1,elc=null;
+function go(i){
+ if(i<0||i>=S.length||i===idx)return;const s=S[i],e=build(i),old=elc;idx=i;
+ $('#st').appendChild(e);bgSet(BG[s.bg][2],e);setModel(e,s);
+ e.animate(TR[i%TR.length],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+ if(old){old.style.zIndex=0;old.animate({opacity:[1,0]},{duration:700,fill:'forwards'}).onfinish=()=>old.remove()}
+ e.style.zIndex=1;elc=e;
+ $('#pg i').style.width=((i+1)/S.length*100)+'%';$('#cn').textContent=(i+1)+' / '+S.length;
+}
+$('#nx').onclick=()=>go(idx+1);$('#pv').onclick=()=>go(idx-1);
+$('#sp').onclick=()=>auto=!auto;
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' ')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
+addEventListener('resize',()=>{if(elc)bgSet(bm,elc)});
+go(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
